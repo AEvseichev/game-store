@@ -1,23 +1,18 @@
 import ProductService from "./services/ProductService.js"
-import createProductCard from "./views/createProductCard.js"
+import CatalogView from "./views/CatalogView.js"
+import ShopPresenter from "./presenters/ShopPresenter.js"
 
 const productService = new ProductService()
 
-async function main() {
-    await productService.load()
+const catalogView = new CatalogView(
+    document.querySelector("#catalog")
+)
 
-    const catalog = document.querySelector("#catalog")
-    const product = productService.getById("game-001")
+const shopPresenter = new ShopPresenter({
+    productService,
+    catalogView
+})
 
-    if (!catalog) {
-        throw new Error('Catalog container "#catalog" was not found.')
-    }
-
-    if (product) {
-        catalog.appendChild(createProductCard(product))
-    }
-}
-
-main().catch(error => {
+shopPresenter.init().catch(error => {
     console.error("Application startup failed:", error)
 })
