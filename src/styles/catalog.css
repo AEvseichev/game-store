@@ -59,3 +59,13 @@
 .product-card__button:active {
     background-color: #402785;
 }
+
+.catalog__empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 40px 20px;
+    border: 1px dashed #b7bdcc;
+    border-radius: 16px;
+    color: #596174;
+    text-align: center;
+}

@@ -4,9 +4,10 @@ import ShopPresenter from "./presenters/ShopPresenter.js"
 
 const productService = new ProductService()
 
-const catalogView = new CatalogView(
-    document.querySelector("#catalog")
-)
+const catalogView = new CatalogView({
+    container: document.querySelector("#catalog"),
+    searchInput: document.querySelector("#search")
+})
 
 const shopPresenter = new ShopPresenter({
     productService,

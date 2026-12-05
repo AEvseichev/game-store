@@ -9,8 +9,62 @@
     <title>Магазин настольных игр</title>
 </head>
 <body>
-     <main class="container">
-        <h1>Магазин настольных игр</h1>
+    <header class="header">
+        <div class="container header__content">
+            <a class="header__logo" href="./index.html">
+                Game Store
+            </a>
+
+            <div class="header__search">
+                <label class="visually-hidden" for="search">
+                    Поиск игры по названию
+                </label>
+
+                <input
+                    class="header__search-input"
+                    id="search"
+                    type="search"
+                    placeholder="Найти настольную игру"
+                >
+            </div>
+
+            <div class="header__actions">
+                <button
+                    class="header__button header__button--icon"
+                    id="cart-button"
+                    type="button"
+                    aria-label="Открыть корзину"
+                >
+                    <img
+                        class="header__icon"
+                        src="./assets/images/icons/cartIcon.png"
+                        alt=""
+                        width="24"
+                        height="24"
+                    >
+                    <span id="cart-count" aria-live="polite">0</span>
+                </button>
+
+                <button
+                    class="header__button header__button--icon"
+                    type="button"
+                    aria-label="Профиль — скоро появится"
+                    disabled
+                >
+                    <img
+                        class="header__icon"
+                        src="./assets/images/icons/profileIcon.png"
+                        alt=""
+                        width="24"
+                        height="24"
+                    >
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Каталог настольных игр</h1>
         <div id="catalog" class="catalog"></div>
     </main>
 
