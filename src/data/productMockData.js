@@ -38,7 +38,7 @@ const productsMockData = [
         id: "game-006",
         name: "Азул",
         price: 349000,
-        image: "azul.jpg",
+        image: "azul.avif",
         description: "Собирайте цветную плитку и составляйте узоры на личном игровом поле."
     },
     {
