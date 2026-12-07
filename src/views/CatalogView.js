@@ -23,6 +23,20 @@ class CatalogView {
         })
     }
 
+    onAddToCart(handler) {
+    this.#container.addEventListener("click", event => {
+        const button = event.target.closest(
+            '[data-action="add-to-cart"]'
+        )
+
+        if (!button || !this.#container.contains(button)) {
+            return
+        }
+
+        handler(button.dataset.productId)
+    })
+}
+
     render(products) {
         const fragment = document.createDocumentFragment()
 

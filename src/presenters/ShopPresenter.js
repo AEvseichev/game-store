@@ -8,10 +8,14 @@ const normalizeSearchText = text => {
 class ShopPresenter {
     #productService
     #catalogView
+    #cart
+    #cartView
 
-    constructor({ productService, catalogView }) {
+    constructor({ productService, catalogView, cart, cartView }) {
         this.#productService = productService
         this.#catalogView = catalogView
+        this.#cart = cart
+        this.#cartView = cartView
     }
 
     async init() {
@@ -21,7 +25,12 @@ class ShopPresenter {
             this.#filterProducts(query)
         })
 
+        this.#catalogView.onAddToCart(productId => {
+            this.#addToCart(productId)
+        })
+
         this.#filterProducts("")
+        this.#updateCartCount()
     }
 
     #filterProducts(query) {
@@ -36,6 +45,24 @@ class ShopPresenter {
         })
 
         this.#catalogView.render(filteredProducts)
+    }
+
+    #addToCart(productId) {
+        const product = this.#productService.getById(productId)
+
+        if (!product) {
+            console.warn(`Product "${productId}" was not found.`)
+            return
+        }
+
+        this.#cart.addItem(productId)
+        this.#updateCartCount()
+    }
+
+    #updateCartCount() {
+        this.#cartView.renderCount(
+            this.#cart.getTotalQuantity()
+        )
     }
 }
 
