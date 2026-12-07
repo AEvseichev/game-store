@@ -27,7 +27,7 @@ class ProductService {
                 console.error(`Error creating product for data:`, data, error)
             }
         }
-        
+
         if (productsMockData.length > 0 && products.length === 0) {
             throw new Error("All product data is invalid. No products were loaded.")
         }
@@ -40,8 +40,8 @@ class ProductService {
     }
 
     getById(id) {
-        return this.#products.find(product => product.id === id)
+        return this.#products.find((product) => product.id === id)
     }
 }
 
-export default ProductService 
+export default ProductService

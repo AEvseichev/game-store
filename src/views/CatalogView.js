@@ -18,41 +18,72 @@ class CatalogView {
     }
 
     onSearch(handler) {
-        this.#searchInput.addEventListener("input", event => {
+        this.#searchInput.addEventListener("input", (event) => {
             handler(event.target.value)
         })
     }
 
     onAddToCart(handler) {
-    this.#container.addEventListener("click", event => {
-        const button = event.target.closest(
-            '[data-action="add-to-cart"]'
-        )
+        this.#container.addEventListener("click", (event) => {
+            const button = event.target.closest('[data-action="add-to-cart"]')
 
-        if (!button || !this.#container.contains(button)) {
+            if (!button || !this.#container.contains(button)) {
+                return
+            }
+
+            handler(button.dataset.productId)
+        })
+    }
+
+    getSearchQuery() {
+        return this.#searchInput.value
+    }
+
+    renderLoading() {
+        this.#searchInput.disabled = true
+        this.#container.setAttribute("aria-busy", "true")
+
+        this.#renderMessage("Загружаем настольные игры…")
+    }
+
+    renderError() {
+        this.#searchInput.disabled = true
+        this.#container.setAttribute("aria-busy", "false")
+
+        this.#renderMessage("Не удалось загрузить каталог. Попробуйте обновить страницу.", true)
+    }
+
+    render(products) {
+        this.#searchInput.disabled = false
+        this.#container.setAttribute("aria-busy", "false")
+
+        if (products.length === 0) {
+            this.#renderMessage("Игры не найдены. Попробуйте другое название.")
             return
         }
 
-        handler(button.dataset.productId)
-    })
-}
-
-    render(products) {
         const fragment = document.createDocumentFragment()
 
-        if (products.length === 0) {
-            const message = document.createElement("p")
-            message.classList.add("catalog__empty")
-            message.textContent = "Игры не найдены. Попробуйте другое название."
-
-            fragment.appendChild(message)
-        } else {
-            for (const product of products) {
-                fragment.appendChild(createProductCard(product))
-            }
+        for (const product of products) {
+            fragment.appendChild(createProductCard(product))
         }
 
         this.#container.replaceChildren(fragment)
+    }
+
+    #renderMessage(text, isError = false) {
+        const message = document.createElement("p")
+        message.classList.add("catalog__message")
+        message.textContent = text
+
+        if (isError) {
+            message.classList.add("catalog__message--error")
+            message.setAttribute("role", "alert")
+        } else {
+            message.setAttribute("role", "status")
+        }
+
+        this.#container.replaceChildren(message)
     }
 }
 

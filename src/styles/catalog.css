@@ -60,7 +60,7 @@
     background-color: #402785;
 }
 
-.catalog__empty {
+.catalog__message {
     grid-column: 1 / -1;
     margin: 0;
     padding: 40px 20px;
@@ -68,4 +68,10 @@
     border-radius: 16px;
     color: #596174;
     text-align: center;
+}
+
+.catalog__message--error {
+    border-color: #b42318;
+    background-color: #fff3f2;
+    color: #b42318;
 }

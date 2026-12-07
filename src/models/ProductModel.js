@@ -1,4 +1,3 @@
-
 const validateRequiredFields = (value, fieldName) => {
     if (typeof value !== "string" || value.trim() === "") {
         throw new Error(`The field "${fieldName}" is required and must be a non-empty string.`)
@@ -6,13 +5,7 @@ const validateRequiredFields = (value, fieldName) => {
 }
 
 class ProductModel {
-    constructor(
-        id,
-        name,
-        price,
-        image,
-        description
-    ) {
+    constructor(id, name, price, image, description) {
         validateRequiredFields(id, "ID")
         validateRequiredFields(name, "Name")
         validateRequiredFields(image, "Image")

@@ -1,73 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Магазин настольных игр">
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="./src/styles/main.css">
-    <title>Магазин настольных игр</title>
-</head>
-<body>
-    <header class="header">
-        <div class="container header__content">
-            <a class="header__logo" href="./index.html">
-                Game Store
-            </a>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Магазин настольных игр" />
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="./src/styles/main.css" />
+        <title>Магазин настольных игр</title>
+    </head>
+    <body>
+        <header class="header">
+            <div class="container header__content">
+                <a class="header__logo" href="./index.html"> Game Store </a>
 
-            <div class="header__search">
-                <label class="visually-hidden" for="search">
-                    Поиск игры по названию
-                </label>
+                <div class="header__search">
+                    <label class="visually-hidden" for="search"> Поиск игры по названию </label>
 
-                <input
-                    class="header__search-input"
-                    id="search"
-                    type="search"
-                    placeholder="Найти настольную игру"
-                >
+                    <input
+                        class="header__search-input"
+                        id="search"
+                        type="search"
+                        placeholder="Найти настольную игру"
+                    />
+                </div>
+
+                <div class="header__actions">
+                    <button
+                        class="header__button header__button--icon"
+                        id="cart-button"
+                        type="button"
+                        aria-label="Открыть корзину"
+                        aria-haspopup="dialog"
+                        aria-controls="cart-dialog"
+                    >
+                        <img
+                            class="header__icon"
+                            src="./assets/images/icons/cartIcon.png"
+                            alt=""
+                            width="24"
+                            height="24"
+                        />
+                        <span id="cart-count" aria-live="polite">0</span>
+                    </button>
+
+                    <button
+                        class="header__button header__button--icon"
+                        type="button"
+                        aria-label="Профиль — скоро появится"
+                        disabled
+                    >
+                        <img
+                            class="header__icon"
+                            src="./assets/images/icons/profileIcon.png"
+                            alt=""
+                            width="24"
+                            height="24"
+                        />
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <h1>Каталог настольных игр</h1>
+            <div id="catalog" class="catalog"></div>
+        </main>
+
+        <dialog class="cart" id="cart-dialog" aria-labelledby="cart-title">
+            <div class="cart__header">
+                <h2 id="cart-title">Корзина</h2>
+
+                <form method="dialog">
+                    <button class="cart__close" type="submit" aria-label="Закрыть корзину">
+                        ✕
+                    </button>
+                </form>
             </div>
 
-            <div class="header__actions">
-                <button
-                    class="header__button header__button--icon"
-                    id="cart-button"
-                    type="button"
-                    aria-label="Открыть корзину"
-                >
-                    <img
-                        class="header__icon"
-                        src="./assets/images/icons/cartIcon.png"
-                        alt=""
-                        width="24"
-                        height="24"
-                    >
-                    <span id="cart-count" aria-live="polite">0</span>
-                </button>
+            <ul class="cart__items" id="cart-items"></ul>
 
-                <button
-                    class="header__button header__button--icon"
-                    type="button"
-                    aria-label="Профиль — скоро появится"
-                    disabled
-                >
-                    <img
-                        class="header__icon"
-                        src="./assets/images/icons/profileIcon.png"
-                        alt=""
-                        width="24"
-                        height="24"
-                    >
-                </button>
-            </div>
-        </div>
-    </header>
+            <p class="cart__total">Итого: <strong id="cart-total"></strong></p>
+        </dialog>
 
-    <main class="container">
-        <h1>Каталог настольных игр</h1>
-        <div id="catalog" class="catalog"></div>
-    </main>
-
-    <script type="module" src="./src/main.js"></script>
-</body>
+        <script type="module" src="./src/main.js"></script>
+    </body>
 </html>
